@@ -1,0 +1,34 @@
+{
+ "colecao": "pratos-da-casa",
+ "descricao": "Os seis pratos da seção 'Pratos da casa' (grade 3x2, 2x3 e 1x6: sempre fechada). Cada botão abre o WhatsApp com o nome do prato.",
+ "fonte": "Mais pedidos do Google Maps (Ceviche de peixe, Lomo a lo pobre), cardápio do proprietário no Maps (jun/2025) e temas mais citados nas avaliações (chicha morada, bolo de três leites). Fotos e trechos: Google Maps, consultados em 10/12/2026.",
+ "itens": [
+  {
+   "id": "ceviche", "nome": "Ceviche clássico", "sobre": "Peixe marinado no limão com cebola roxa, pimenta, milho, batata-doce e cancha. O prato bandeira da casa.",
+   "foto": "fotos/ceviche-cuia.webp", "foco": "50 50",
+   "fala": "Com certeza é o melhor ceviche que já comi na minha vida!", "autor": "Gabriela Oliveira"
+  },
+  {
+   "id": "lomo-a-lo-pobre", "nome": "Lomo a lo pobre", "selo": "¡El más pedido!", "sobre": "Lomo saltado com arroz, batata frita, banana frita e ovo.",
+   "foto": "fotos/lomo-saltado.webp", "foco": "55 55",
+   "fala": "O prato é enorme, além de extremamente saboroso.", "autor": "Eduardo Vinícius"
+  },
+  {
+   "id": "chaufa", "nome": "Arroz chaufa", "sobre": "O arroz frito no wok da cozinha peruano-chinesa: de pollo, carne, mariscos ou vegetariano.",
+   "foto": "fotos/chaufa.webp", "foco": "30 72"
+  },
+  {
+   "id": "anticuchos", "nome": "Anticuchos", "sobre": "Espetinhos grelhados, servidos com batata e milho.",
+   "foto": "fotos/anticuchos.webp", "foco": "45 50"
+  },
+  {
+   "id": "chicha", "nome": "Chicha morada", "sobre": "O refresco de milho roxo, servido bem gelado.",
+   "foto": "fotos/chicha-morada.webp", "foco": "60 35",
+   "fala": "Estava fresca e deliciosa, igual àquelas que já bebi na minha viagem ao Peru.", "autor": "Ricardo Silva"
+  },
+  {
+   "id": "tres-leches", "nome": "Torta tres leches", "sobre": "Bolo molhadinho de três leites, uma das sobremesas mais lembradas nas avaliações.",
+   "foto": "fotos/tres-leches.webp", "foco": "55 50"
+  }
+ ]
+}

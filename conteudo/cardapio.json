@@ -1,0 +1,132 @@
+{
+ "colecao": "cardapio",
+ "descricao": "Capítulos do cardápio, na ordem do cardápio impresso da casa. Cada capítulo tem a cor de uma listra da manta das mesas. Sem preços, por decisão do Ygor (10/12/2026): os valores são pedidos pelo WhatsApp.",
+ "fonte": "Fotos do cardápio publicadas pelo proprietário no Google Maps (jun/2025), consultadas em 10/12/2026. Fotos dos pratos: Google Maps da casa.",
+ "capitulos": [
+  {
+   "id": "ceviches", "nome": "Ceviches", "cor": "fucsia",
+   "intro": "Peixe marinado no limão na hora, com cebola roxa e pimenta. O prato bandeira da casa.",
+   "foto": "fotos/ceviche-prato-vermelho.webp", "foco": "50 45",
+   "itens": [
+    { "nome": "Ceviche clássico de pescado", "nota": "personal ou para compartir" },
+    { "nome": "Ceviche de mariscos", "nota": "personal ou para compartir" },
+    { "nome": "Ceviche vegetariano" },
+    { "nome": "Tiradito de pescado", "nota": "clássico, nikkei ou tricolor" },
+    { "nome": "Leche de tigre" }
+   ]
+  },
+  {
+   "id": "saltados", "nome": "Saltados", "cor": "vinho",
+   "intro": "Salteados no fogo alto do wok, com arroz e batata frita.",
+   "foto": "fotos/lomo-saltado.webp", "foco": "55 55",
+   "itens": [
+    { "nome": "Lomo a lo pobre", "nota": "¡El más pedido!", "destaque": true },
+    { "nome": "Lomo saltado" },
+    { "nome": "Pollo saltado" },
+    { "nome": "Pollo saltado a lo pobre" },
+    { "nome": "Saltado de pescado" },
+    { "nome": "Saltado de mariscos" },
+    { "nome": "Saltado vegetariano" },
+    { "nome": "Tacu lomo" },
+    { "nome": "Tacu lomo a lo pobre" }
+   ]
+  },
+  {
+   "id": "arroces", "nome": "Arroces", "cor": "ocre",
+   "intro": "Do chaufa da cozinha peruano-chinesa ao arroz com frutos do mar.",
+   "foto": "fotos/chaufa.webp", "foco": "30 70",
+   "itens": [
+    { "nome": "Arroz chaufa", "nota": "de pollo, carne, mixto, especial, pescado, mariscos ou vegetariano" },
+    { "nome": "Arroz con mariscos" },
+    { "nome": "Arroz con pollo" },
+    { "nome": "Ají de gallina" },
+    { "nome": "Tortilla de camarones" }
+   ]
+  },
+  {
+   "id": "tallarines", "nome": "Tallarines", "cor": "laranja",
+   "intro": "Massas no jeito peruano: salteadas, na huancaína ou no molho verde.",
+   "foto": "fotos/tallarin-huancaina.webp", "foco": "50 50", "alt": "Tallarín con huancaína y lomo saltado",
+   "itens": [
+    { "nome": "Tallarín saltado", "nota": "de pollo, carne, mixto, especial, mariscos ou vegetariano" },
+    { "nome": "Tallarín con huancaína y lomo saltado" },
+    { "nome": "Tallarín en salsa de mariscos" },
+    { "nome": "Tallarines verdes con chuleta" }
+   ]
+  },
+  {
+   "id": "entradas", "nome": "Entradas y sopas", "cor": "roxo",
+   "intro": "Para abrir a mesa ou esquentar o dia.",
+   "foto": "fotos/anticuchos.webp", "foco": "45 50",
+   "itens": [
+    { "nome": "Anticuchos" },
+    { "nome": "Causa rellena", "nota": "de pollo ou de camarón" },
+    { "nome": "Causa acevichada" },
+    { "nome": "Papa a la huancaína" },
+    { "nome": "Ensalada fresca" },
+    { "nome": "Sopa criolla de carne" },
+    { "nome": "Sudado de pescado" },
+    { "nome": "Parihuela de mariscos" },
+    { "nome": "Dieta de pollo" },
+    { "nome": "Caldo de verduras" },
+    { "nome": "Crema de zapallo" }
+   ]
+  },
+  {
+   "id": "pescados", "nome": "Pescados y mariscos", "cor": "azul",
+   "intro": "Frituras crocantes e pratos para dividir.",
+   "foto": "fotos/jalea.webp", "foco": "55 60",
+   "itens": [
+    { "nome": "Jalea mixta", "nota": "serve 2" },
+    { "nome": "Chicharrón de pescado", "nota": "personal ou familiar" },
+    { "nome": "Chicharrón de calamar" },
+    { "nome": "Chicharrón de camarón" },
+    { "nome": "Pescado frito" },
+    { "nome": "Pescado a lo macho" },
+    { "nome": "Papas fritas" }
+   ]
+  },
+  {
+   "id": "piqueos", "nome": "Chicharrones y piqueos", "cor": "petroleo",
+   "intro": "Para beliscar com a turma.",
+   "foto": "fotos/chicharron-pollo.webp", "foco": "55 40", "alt": "Chicharrón de pollo com batata frita e salada",
+   "itens": [
+    { "nome": "Chicharrón de pollo" },
+    { "nome": "Chicharrón de pollo piqueo" },
+    { "nome": "Chicharrón de chancho" },
+    { "nome": "Pollo broaster" },
+    { "nome": "Brostrito" },
+    { "nome": "Salchipapa" },
+    { "nome": "Salchipapa especial" }
+   ]
+  },
+  {
+   "id": "postres", "nome": "Postres y dulces", "cor": "rosa",
+   "intro": "A torta tres leches é uma das coisas mais citadas nas avaliações.",
+   "foto": "fotos/tres-leches.webp", "foco": "50 45",
+   "itens": [
+    { "nome": "Torta tres leches" },
+    { "nome": "Torta tres leches de chocolate" },
+    { "nome": "Alfajores peruanos" },
+    { "nome": "Helado de quinua" },
+    { "nome": "Chocotejas" },
+    { "nome": "Crema volteada" }
+   ]
+  },
+  {
+   "id": "tragos", "nome": "Tragos y bebidas", "cor": "verde",
+   "intro": "Chicha morada gelada, pisco e cerveja peruana.",
+   "foto": "fotos/pisco-sour.webp", "foco": "40 40",
+   "itens": [
+    { "nome": "Chicha morada", "nota": "copo, ½ litro ou 1 litro" },
+    { "nome": "Pisco sour" },
+    { "nome": "Chicha sour" },
+    { "nome": "Chilcano" },
+    { "nome": "Peru libre" },
+    { "nome": "Caipisco" },
+    { "nome": "Cusqueña" },
+    { "nome": "Sucos naturais, cervejas e refrigerantes" }
+   ]
+  }
+ ]
+}

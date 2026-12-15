@@ -1,0 +1,13 @@
+{
+ "colecao": "avaliacoes",
+ "descricao": "Trechos curtos de avaliações reais do Google Maps, copiados ao pé da letra, com o nome como aparece no Maps. Seis itens: grade 3x2, 2x3 e 1x6.",
+ "fonte": "Google Maps do Punto Perú (4,9 estrelas, 625 avaliações), lido em 10/12/2026.",
+ "itens": [
+  { "fala": "Parece um pedacinho do Peru no meio do Belém em SP.", "autor": "isa botta" },
+  { "fala": "O lugar te leva pro Peru, decoração, música, comida.", "autor": "Ravi Zapponi" },
+  { "fala": "Comida afetiva que abraça!", "autor": "Daniela Tenguan" },
+  { "fala": "Uma joia escondida próxima ao Metrô Belém.", "autor": "Beatriz Reis" },
+  { "fala": "O casal dono do local e toda a equipe são muito atenciosos e simpáticos.", "autor": "Lenon Perez Gonçalves" },
+  { "fala": "Sempre saborosos e no ponto certo.", "autor": "Douglas Nascimento" }
+ ]
+}

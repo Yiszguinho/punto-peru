@@ -1,0 +1,421 @@
+/* Punto Perú · conceito "La Manta" (base) + meio-tom (toques)
+   Só variáveis do ds/tokens.css; a textura vem da manta real das mesas (fotos/manta-trama.webp). */
+
+:root{
+  --pad:max(clamp(1.25rem,4.5vw,4.5rem), env(safe-area-inset-left, 0px));
+  --franja:6px;
+  --barra:72px;
+  --topo-h:calc(var(--franja) + var(--barra));
+  --manta:url(../fotos/manta-trama.webp);
+  --secao:clamp(2.75rem,5.5vw,4.5rem);
+  --raio-foto:14px;
+}
+@media (max-width:900px){:root{--barra:62px}}
+@media (min-width:1921px){html{font-size:118.75%}}
+@media (min-width:2561px){html{font-size:150%}}
+@media (min-width:3201px){html{font-size:200%}}
+
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--topo-h) + 20px);
+  scrollbar-color:var(--fio-vinho) var(--fundo-2);accent-color:var(--acao)}
+body{overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:var(--fio-fucsia);color:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+figure{margin:0}
+address{font-style:normal}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:6px}
+.ico{width:1.2em;height:1.2em;flex:none;vertical-align:-.22em}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.padding-global{padding-left:var(--pad);padding-right:max(clamp(1.25rem,4.5vw,4.5rem), env(safe-area-inset-right, 0px))}
+.container-large{max-width:78rem}
+h1 em,h2 em{font-style:normal;color:var(--marca-legivel)}
+
+.pular{position:fixed;left:1rem;top:-5rem;z-index:300;background:var(--acao);color:var(--acao-texto);padding:.8rem 1.1rem;border-radius:var(--raio-m);font-weight:600;text-decoration:none}
+.pular:focus{top:1rem}
+
+/* ---------- botões ---------- */
+.button{font-weight:600;letter-spacing:.005em;white-space:nowrap}
+.button.is-zap{background:var(--acao);color:var(--acao-texto)}
+.button.is-grande{min-height:3.5rem;padding:0 1.6em;font-size:var(--fs-regular)}
+.button.is-secondary{box-shadow:inset 0 0 0 1.5px var(--texto)}
+.button.is-secondary:hover{background:var(--texto);color:var(--fundo);filter:none}
+.button .ico{width:1.25em;height:1.25em}
+/* letras que rolam (montadas no JS só com mouse) */
+.rola{position:relative;display:inline-flex;overflow:hidden;line-height:1.2;padding-block:.06em}
+.rola span{display:inline-block;white-space:pre}
+.rola .cima{display:inline-flex}
+.rola .baixo{position:absolute;left:0;top:.06em;display:inline-flex}
+
+/* ---------- divisórias (rodada 5) ----------
+   entre seções claras: um galão de manta costurado, no eixo da página, com pesponto e nó em cada ponta;
+   na borda das seções escuras: a bainha da manta com a franja de fios caindo para dentro do escuro. */
+.faixa{position:relative;height:20px;width:min(calc(78rem * .62), calc(100% - 2 * var(--pad) - 60px));margin:0 auto;border-radius:999px;
+  background:url(../fotos/manta-desenho.svg) var(--corre,0px) 0/300px 100% repeat-x;outline:1.5px dashed rgba(255,246,226,.9);outline-offset:-5px;
+  box-shadow:0 0 0 2px var(--fundo),0 0 0 3.5px rgba(42,30,22,.16),0 8px 16px -10px rgba(42,30,22,.55)}
+.faixa::before,.faixa::after{content:"";position:absolute;top:50%;width:9px;height:9px;border-radius:50%;translate:0 -50%;background:var(--fio-vinho);
+  box-shadow:0 0 0 3px var(--fundo),0 0 0 4.5px rgba(42,30,22,.16)}
+.faixa::before{left:-22px}.faixa::after{right:-22px}
+.faixa.is-colada{width:auto;margin:0;height:14px;border-radius:0;outline:0;background:var(--manta) calc(50% + var(--corre,0px)) 50%/520px auto repeat-x;
+  box-shadow:inset 0 -1.5px 0 rgba(255,246,226,.55),inset 0 1.5px 0 rgba(255,246,226,.55)}
+.faixa.is-colada::before{content:none}
+.faixa.is-colada::after{left:0;right:0;top:100%;width:auto;height:11px;border-radius:0;translate:none;box-shadow:none;
+  background:var(--manta) calc(50% + var(--corre,0px)) 50%/520px 300px repeat-x;
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5px),linear-gradient(#000 35%,transparent);-webkit-mask-composite:source-in;
+  mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5px) intersect,linear-gradient(#000 35%,transparent)}
+.section_casa>.faixa.is-colada:last-child::after{top:auto;bottom:100%;
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5px),linear-gradient(0deg,#000 35%,transparent);-webkit-mask-composite:source-in;
+  mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5px) intersect,linear-gradient(0deg,#000 35%,transparent)}
+main>.faixa{margin-block:clamp(.5rem,1.2vw,1rem)}
+
+/* ---------- barra de progresso: um fio da manta ---------- */
+.progresso{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;pointer-events:none}
+.progresso span{display:block;height:100%;background:var(--manta) left/300px auto repeat-x;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+/* ---------- pano de fundo em profundidade (js/fundo.js) ----------
+   Camada fixa atrás de tudo: bordados e aviamentos nas margens. Desfoque e sombras ficam dentro de cada SVG (filtros pintados uma vez). */
+.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.fundo.is-parado{position:absolute;inset:0 0 auto}
+.fundo_defs{position:absolute;width:0;height:0;overflow:hidden}
+.fundo_item{position:absolute;left:0;top:0;will-change:transform}
+.fundo_giro{width:100%;height:100%;will-change:transform}
+.fundo_item svg{display:block;width:100%;height:100%;overflow:visible}
+.fundo_item.is-longe{opacity:.55}
+.fundo_item.is-perto{opacity:.8}
+@media (max-width:900px){
+  .fundo_item.is-longe{opacity:.4}
+  .fundo_item.is-meio,.fundo_item.is-perto{opacity:.85}
+}
+
+/* ---------- topo ---------- */
+.topo{position:fixed;inset:0 0 auto;z-index:50;background:var(--fundo);transition:box-shadow .35s var(--curva-saida)}
+.topo.is-rolado{box-shadow:0 10px 24px -18px rgba(42,30,22,.55)}
+.topo_franja{height:var(--franja);background:var(--manta) center/420px auto repeat-x}
+.topo_barra{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--barra);gap:1rem}
+.topo_logo{justify-self:start;display:block;border-radius:8px}
+.topo_logo img{height:calc(var(--barra) - 16px);width:auto}
+.topo_nav{display:flex;gap:clamp(1rem,2.3vw,2.25rem);font-weight:600;font-size:var(--fs-small)}
+.topo_nav a{text-decoration:none;padding:.6rem 0;position:relative}
+.topo_nav a::after{content:"";position:absolute;left:0;right:0;bottom:.25rem;height:3px;border-radius:2px;background:var(--manta) center/220px auto;
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--curva-saida)}
+.topo_nav a:hover::after,.topo_nav a.is-ativo::after{transform:scaleX(1)}
+.topo_acoes{grid-column:3;justify-self:end;display:flex;align-items:center;gap:.6rem}
+.topo_acoes .button{min-height:2.75rem;padding:0 1.15em}
+.topo_insta{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;color:var(--texto);box-shadow:inset 0 0 0 1.5px var(--texto);transition:background-color .25s var(--curva-saida),color .25s var(--curva-saida)}
+.topo_insta .ico{width:1.3rem;height:1.3rem}
+.topo_insta:hover{background:var(--texto);color:var(--fundo)}
+.menu-celular_insta{margin-top:-.75rem}
+.topo_menu{display:none;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:var(--texto);color:var(--fundo);cursor:pointer;place-content:center;gap:5px;padding:0}
+.topo_menu i{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s var(--curva-saida)}
+.topo_menu[aria-expanded="true"] i:first-of-type{transform:translateY(3.5px) rotate(45deg)}
+.topo_menu[aria-expanded="true"] i:last-of-type{transform:translateY(-3.5px) rotate(-45deg)}
+
+.menu-celular{position:fixed;inset:var(--topo-h) 0 0;z-index:45;background:var(--fundo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.75rem;
+  padding:2rem var(--pad) calc(2rem + env(safe-area-inset-bottom,0px));text-align:center;overflow:auto}
+.menu-celular[hidden]{display:none}
+.menu-aberto{overflow:hidden}
+.menu-celular_franja{position:absolute;left:0;right:0;top:0;height:14px;background:var(--manta) center/480px auto repeat-x}
+.menu-celular nav{display:flex;flex-direction:column;gap:.35rem}
+.menu-celular nav a{font:800 clamp(1.9rem,8vw,2.6rem)/1.15 var(--fonte-titulo);letter-spacing:-.02em;text-decoration:none;padding:.2rem 0}
+.menu-celular_hora{color:var(--texto-2);font-size:var(--fs-small)}
+
+/* botão fixo do WhatsApp no celular (depois do topo da página) */
+.zap-fixo{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:max(1rem,env(safe-area-inset-bottom,0px));z-index:40;width:3.5rem;height:3.5rem;border-radius:50%;
+  display:none;place-items:center;background:var(--acao);color:var(--acao-texto);box-shadow:0 8px 20px -8px rgba(8,104,108,.7);
+  transform:translateY(160%);transition:transform .45s var(--curva-expo)}
+.zap-fixo .ico{width:1.7rem;height:1.7rem}
+.zap-fixo.is-visivel{transform:none}
+
+/* ---------- início ---------- */
+.section_hero{padding-top:var(--topo-h);min-height:max(100svh,40rem);display:grid;position:relative;overflow-x:clip}
+.hero_grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(1rem,3vw,3rem);
+  width:100%;max-width:96rem;margin-inline:auto;padding-block:clamp(1rem,3vh,2.5rem)}
+.hero_texto{text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(.9rem,2.3vh,1.45rem)}
+.hero_titulo{font-size:clamp(2.6rem,min(5.5vw,10.6vh),6rem);font-weight:800;line-height:.94;letter-spacing:-.032em;text-wrap:balance;max-width:11.5ch}
+.hero_apoio{font-size:var(--fs-medium);line-height:1.45;max-width:38ch;color:var(--texto-2)}
+.hero_botoes{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.hero_provas{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;justify-content:center;align-items:center;font-size:var(--fs-small);color:var(--texto-2)}
+.hero_provas a{text-decoration:none;display:inline-flex;align-items:center;gap:.35em;padding-block:.75rem;margin-block:-.75rem}
+.hero_provas b{color:var(--texto);font-weight:700;font-variant-numeric:lining-nums}
+.ico.is-estrela{color:var(--fio-ocre)}
+.hero_status{display:inline-flex;align-items:center;gap:.45em}
+.hero_status::before,.chegar_status::before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--texto-2);flex:none}
+[data-aberto="1"].hero_status::before,[data-aberto="1"].chegar_status::before{background:var(--fio-verde);box-shadow:0 0 0 3px rgba(47,107,60,.18)}
+
+.hero_palco{position:relative;height:min(76vh,46rem);min-height:22rem}
+.hero_manta{position:absolute;inset:0}
+/* o canvas passa do palco: posição, tamanho e o degradê das bordas vêm do manta3d.js */
+.hero_manta canvas{position:absolute;display:block;pointer-events:none}
+/* reserva sem WebGL: a manta parada, pendurada */
+.hero_manta-reserva{position:absolute;left:14%;right:10%;top:7%;height:72%;width:auto;object-fit:cover;box-shadow:0 30px 40px -28px rgba(42,30,22,.6)}
+.hero_manta.is-3d .hero_manta-reserva{display:none}
+.hero_palco .hero_foto{position:absolute;left:0;bottom:5%;width:clamp(10.5rem,38%,20rem);rotate:-4deg;z-index:2;background:var(--superficie);
+  padding:.55rem .55rem 0;box-shadow:0 22px 40px -22px rgba(42,30,22,.65),0 2px 6px rgba(42,30,22,.12)}
+.hero_foto .foto_quadro{aspect-ratio:4/3}
+.hero_foto figcaption{font:600 var(--fs-tiny)/1 var(--fonte-texto);text-align:center;padding:.6rem 0 .65rem;color:var(--texto-2);letter-spacing:.02em}
+
+/* entrada do topo depois da abertura (classe, não gsap.from) */
+.js .hero_apoio,.js .hero_botoes,.js .hero_provas{transition:opacity .7s var(--curva-expo),translate .9s var(--curva-expo)}
+.js .hero_foto{transition:opacity .7s var(--curva-expo) .18s,translate .9s var(--curva-expo) .18s,transform .7s var(--curva-expo),box-shadow .7s var(--curva-expo),outline-color .35s,outline-offset .5s var(--curva-expo)}
+.js.pre-hero .hero_apoio,.js.pre-hero .hero_botoes,.js.pre-hero .hero_provas{opacity:0;translate:0 14px}
+.js.pre-hero .hero_foto{opacity:0;translate:0 40px}
+.js .hero_apoio{transition-delay:.12s}.js .hero_botoes{transition-delay:.22s}.js .hero_provas{transition-delay:.32s}
+.js.pre-hero .hero_titulo{visibility:hidden}
+
+/* ---------- fotos: aparecem direto, com um esmaecer curto quando a imagem chega (js/fotos.js) ---------- */
+.foto{position:relative}
+.foto_quadro{position:relative;overflow:hidden;background:var(--fundo-2)}
+.foto_quadro img{width:100%;height:100%;object-fit:cover}
+.js:not(.rm) .foto[data-paralaxe] .foto_quadro img{scale:1.12;translate:0 var(--py,0%)}
+.casa_foto{translate:0 var(--cy,0px)}
+.js .foto .foto_quadro img{opacity:0;transition:opacity .6s var(--curva-saida),transform .9s var(--curva-expo)}
+.js .foto.solta .foto_quadro img,.rm .foto .foto_quadro img{opacity:1}
+/* troca do cardápio: a foto antiga fica por cima e some */
+.foto_quadro .foto_velha{position:absolute;inset:0;z-index:1;pointer-events:none}
+.js .foto .foto_quadro .foto_velha{opacity:1;transition:opacity .55s var(--curva-saida)}
+.js .foto .foto_quadro .foto_velha.is-saindo{opacity:0}
+
+/* ---------- hover das fotos: a foto inclina para o mouse e sobe (profundidade), ganha contorno de fio e um pesponto por dentro.
+   O JS (só mouse) põe .is-perto e as variáveis --rx/--ry de -1 a 1. ---------- */
+.foto{--rx:0;--ry:0;--contorno:var(--fio-fucsia);transform-style:preserve-3d;
+  transition:transform .7s var(--curva-expo),box-shadow .7s var(--curva-expo),outline-color .35s,outline-offset .5s var(--curva-expo)}
+.foto .foto_quadro{transition:box-shadow .7s var(--curva-expo),outline-color .35s,outline-offset .5s var(--curva-expo);outline:2px solid transparent;outline-offset:2px}
+.foto .foto_quadro img{transition:transform .9s var(--curva-expo)}
+.foto .foto_quadro::after{content:"";position:absolute;inset:9px;z-index:2;pointer-events:none;border:1.5px dashed rgba(255,251,242,.95);
+  border-radius:max(0px,calc(var(--raio-foto) - 8px));opacity:0;scale:1.035;transition:opacity .35s,scale .7s var(--curva-expo)}
+.foto.is-perto{transition-duration:.3s,.3s,.35s,.5s;
+  transform:perspective(900px) translate3d(0,-6px,0) rotateX(calc(var(--ry) * -6deg)) rotateY(calc(var(--rx) * 8deg))}
+.foto.is-perto .foto_quadro{outline-color:var(--contorno);outline-offset:6px;
+  box-shadow:calc(var(--rx) * -18px) calc(28px - var(--ry) * 10px) 46px -20px rgba(42,30,22,.62),0 4px 10px rgba(42,30,22,.12)}
+.foto.is-perto .foto_quadro img{transform:scale(1.07) translate(calc(var(--rx) * -1.4%),calc(var(--ry) * -1.4%))}
+.foto.is-perto .foto_quadro::after{opacity:1;scale:1}
+/* etiquetas sobem do papel quando a foto inclina */
+.foto .etiqueta,.foto .cardapio_etiqueta{transition:transform .7s var(--curva-expo)}
+.foto.is-perto .etiqueta,.foto.is-perto .cardapio_etiqueta{transform:translateZ(34px)}
+/* polaroides: o contorno e a sombra ficam no papel, não na foto */
+.hero_foto,.chegar_fachada{outline:2px solid transparent;outline-offset:2px}
+.hero_foto .foto_quadro,.chegar_fachada .foto_quadro{outline:0}
+.hero_foto .foto_quadro::after,.chegar_fachada .foto_quadro::after{inset:6px;border-radius:0}
+.hero_foto.is-perto,.chegar_fachada.is-perto{outline-color:var(--contorno);outline-offset:6px;
+  box-shadow:calc(var(--rx) * -20px) calc(34px - var(--ry) * 10px) 50px -22px rgba(42,30,22,.7),0 4px 10px rgba(42,30,22,.14)}
+.hero_foto.is-perto .foto_quadro,.chegar_fachada.is-perto .foto_quadro{box-shadow:none}
+.section_casa .foto{--contorno:var(--fio-ocre)}
+/* movimento reduzido: fica só o contorno e o pesponto, sem inclinar nem aproximar */
+.rm .foto.is-perto{transform:none}
+.rm .foto.is-perto .foto_quadro img{transform:none}
+
+/* ---------- cabeçalho de seção ---------- */
+section{scroll-margin-top:calc(var(--topo-h) + 20px)}
+.cabeca{text-align:center;max-width:46rem;margin:0 auto clamp(1.75rem,3.6vw,2.75rem)}
+.cabeca h2{font-size:clamp(2.2rem,4.6vw,4.1rem);font-weight:800;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+.cabeca p{margin-top:1rem;color:var(--texto-2);font-size:var(--fs-medium);line-height:1.45;max-width:48ch;margin-inline:auto;text-wrap:pretty}
+[data-split] > div{padding:.16em .06em .1em;margin:-.16em -.06em -.1em}
+
+/* ---------- pratos da casa ---------- */
+.section_pratos,.section_cardapio,.section_avaliacoes,.section_chegar{padding-block:var(--secao)}
+.pratos_grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2rem,3.4vw,3rem) clamp(1.25rem,2.4vw,2.25rem)}
+.prato{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.prato .foto{width:100%}
+.prato .foto_quadro{aspect-ratio:1/1;border-radius:var(--raio-foto);box-shadow:0 18px 36px -24px rgba(42,30,22,.55)}
+.prato h3{font-size:var(--fs-h5);font-weight:800;letter-spacing:-.02em;margin-top:.6rem}
+.prato_sobre{color:var(--texto-2);max-width:32ch;line-height:1.45}
+.prato blockquote{margin:.15rem 0 0;max-width:32ch;font-size:var(--fs-small);line-height:1.45}
+.prato blockquote p{font-weight:600}
+.prato blockquote p::before{content:"“"}.prato blockquote p::after{content:"”"}
+.prato cite{display:block;font-style:normal;color:var(--texto-2);margin-top:.2rem}
+.prato_pedir{display:inline-flex;align-items:center;gap:.45em;margin-top:auto;padding:.55rem .2rem;font-weight:700;color:var(--acao);text-decoration:none;font-size:var(--fs-small)}
+.prato_pedir:hover{text-decoration:underline}
+/* etiqueta bordada (selo) */
+.etiqueta{position:absolute;z-index:3;top:.9rem;left:.9rem;rotate:-4deg;background:var(--superficie);color:var(--fio-vinho);
+  font:800 var(--fs-small)/1 var(--fonte-titulo);letter-spacing:-.01em;padding:.6rem .85rem;border-radius:4px;
+  outline:1.5px dashed currentColor;outline-offset:-5px;box-shadow:0 6px 14px -8px rgba(42,30,22,.6)}
+
+/* ---------- cardápio ---------- */
+/* abas (rodada 5): etiquetas lisas e legíveis; a cor do capítulo vira um fio embaixo e enche a aba escolhida */
+.cardapio_abas{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.5rem}
+.aba{--c:var(--fio-fucsia);position:relative;border:0;margin:0;background:var(--superficie);color:var(--texto);cursor:pointer;min-height:4.4rem;padding:.8rem .5rem 1.05rem;
+  border-radius:12px;font:700 clamp(.84rem,.55rem + .45vw,1.02rem)/1.15 var(--fonte-titulo);letter-spacing:-.005em;text-wrap:balance;
+  box-shadow:inset 0 0 0 1px rgba(42,30,22,.12),0 6px 14px -12px rgba(42,30,22,.6);transition:background-color .25s,color .25s,translate .25s var(--curva-saida)}
+.aba::after{content:"";position:absolute;left:22%;right:22%;bottom:.5rem;height:4px;border-radius:2px;background:var(--c);transition:left .25s var(--curva-saida),right .25s var(--curva-saida)}
+.aba:hover{translate:0 -2px}.aba:hover::after{left:12%;right:12%}
+.aba[aria-selected="true"]{background:var(--c);color:#fff;box-shadow:0 10px 18px -12px rgba(42,30,22,.8);outline:1.5px dashed rgba(255,255,255,.8);outline-offset:-6px}
+.aba.is-claro[aria-selected="true"]{color:var(--texto);outline-color:rgba(42,30,22,.55)}
+.aba[aria-selected="true"]::after{background:rgba(255,255,255,.55)}
+.aba.is-claro[aria-selected="true"]::after{background:rgba(42,30,22,.35)}
+.aba:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+.cardapio_corpo{--c:var(--fio-fucsia);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(1.5rem,4vw,3.75rem);align-items:center;margin-top:clamp(1.75rem,3vw,2.5rem)}
+.cardapio_listas{display:grid;align-items:center}
+.cardapio_lista{grid-area:1/1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem;transition:opacity .35s var(--curva-saida)}
+.cardapio_lista:not(.is-ativa){visibility:hidden;opacity:0}
+.cardapio_lista:focus-visible{outline-offset:10px}
+.cardapio_lista h3{font-size:clamp(2rem,3.6vw,3.2rem);font-weight:800;letter-spacing:-.03em;padding-bottom:.55rem;position:relative}
+.cardapio_lista h3::after{content:"";position:absolute;left:50%;bottom:0;width:4.5rem;height:6px;translate:-50% 0;border-radius:3px;background:var(--c)}
+.cardapio_intro{color:var(--texto-2);max-width:42ch;line-height:1.45}
+.cardapio_lista ul{width:100%;columns:2;column-gap:2rem;margin:.75rem 0 .5rem}
+.cardapio_lista ul.is-curta{columns:1}
+.cardapio_lista li{break-inside:avoid;padding:.5rem 0;border-bottom:1px solid var(--linha)}
+.cardapio_lista li b{display:block;font-weight:600;font-size:var(--fs-regular)}
+.cardapio_lista li span{display:block;color:var(--texto-2);font-size:var(--fs-small);margin-top:.1rem}
+.cardapio_lista li.is-destaque b{color:var(--marca-legivel)}
+.cardapio_lista li em{font-style:normal;display:inline-block;margin-top:.3rem;font:800 var(--fs-tiny)/1 var(--fonte-titulo);color:var(--fio-vinho);
+  padding:.35rem .55rem;outline:1.2px dashed currentColor;outline-offset:-3px;border-radius:3px;background:var(--superficie)}
+.cardapio_foto{width:100%}
+.cardapio_foto .foto_quadro{aspect-ratio:1/1;border-radius:var(--raio-foto);box-shadow:0 22px 40px -26px rgba(42,30,22,.6)}
+.cardapio_etiqueta{position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;rotate:-3deg;background:var(--superficie);color:var(--texto);
+  font:800 clamp(1.3rem,2.4vw,1.9rem)/1.05 var(--fonte-titulo);letter-spacing:-.02em;text-align:center;padding:1rem 1.3rem;border-radius:5px;max-width:80%;
+  outline:2px dashed var(--c);outline-offset:-8px;box-shadow:0 12px 24px -12px rgba(42,30,22,.7)}
+.cardapio_etiqueta small{display:block;font:600 var(--fs-tiny)/1.3 var(--fonte-texto);color:var(--texto-2);margin-top:.45rem;letter-spacing:.01em}
+
+/* ---------- a casa (seção escura) ---------- */
+.section_casa{background:var(--fundo-escuro);color:var(--texto-no-escuro)}
+.section_casa .container-large{padding-block:var(--secao)}
+.casa_grade{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(1.75rem,4.5vw,4.5rem);align-items:center}
+/* mosaico fechado 2x2: salão alto à esquerda, dois cantos à direita */
+.casa_fotos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(.6rem,1.2vw,1rem);aspect-ratio:1.28/1}
+.casa_fotos .is-alta{grid-row:1/3}
+@media (min-width:901px) and (max-width:1100px){.casa_fotos{aspect-ratio:1.05/1}}
+.casa_foto,.casa_foto .foto_quadro{height:100%}
+.casa_foto .foto_quadro{border-radius:var(--raio-foto)}
+.casa_texto{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.casa_grito{font-size:clamp(2.6rem,5.6vw,5.2rem);font-weight:800;letter-spacing:-.035em;line-height:.92;text-wrap:balance}
+.casa_grito em{color:#FF5A4E}
+.casa_texto p{color:var(--texto-2-no-escuro);max-width:44ch;font-size:var(--fs-medium);line-height:1.5}
+.casa_texto p b{color:var(--texto-no-escuro);font-weight:600}
+.casa_selos{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:.3rem}
+.casa_selos li{font-size:var(--fs-small);font-weight:600;padding:.6rem .95rem;border-radius:4px;outline:1.3px dashed var(--texto-2-no-escuro);outline-offset:-5px;background:rgba(246,239,223,.06)}
+.button.casa_insta{margin-top:.4rem;background:transparent;color:var(--texto-no-escuro);box-shadow:inset 0 0 0 1.5px var(--texto-no-escuro);transition:background-color .25s var(--curva-saida),color .25s var(--curva-saida)}
+.button.casa_insta:hover{background:var(--texto-no-escuro);color:var(--fundo-escuro)}
+.section_casa :focus-visible{outline-color:var(--texto-no-escuro)}
+
+/* ---------- avaliações ---------- */
+.avaliacoes_grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem)}
+.fala{background:var(--superficie);border-radius:12px;padding:clamp(1.4rem,2.4vw,2rem) clamp(1.2rem,2vw,1.75rem);text-align:center;display:flex;flex-direction:column;justify-content:center;gap:.9rem;
+  outline:1.5px dashed var(--linha);outline-offset:-9px;box-shadow:0 14px 30px -24px rgba(42,30,22,.6);margin:0}
+.fala:nth-child(odd){rotate:-.5deg}.fala:nth-child(even){rotate:.5deg}
+.fala p{font:700 var(--fs-large)/1.22 var(--fonte-titulo);letter-spacing:-.015em;text-wrap:balance}
+.fala p::before{content:"“"}.fala p::after{content:"”"}
+.fala blockquote{margin:0}
+.fala figcaption{color:var(--texto-2);font-size:var(--fs-small)}
+.avaliacoes_mais{text-align:center;margin-top:clamp(1.75rem,3vw,2.5rem)}
+
+/* ---------- como chegar ---------- */
+.chegar_grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.5rem,3.5vw,3rem);align-items:stretch}
+.chegar_info{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;padding:clamp(1rem,2vw,1.5rem) 0}
+.chegar_info address{display:flex;flex-direction:column;align-items:center;gap:.5rem;font-size:var(--fs-medium);font-weight:600;line-height:1.4}
+.chegar_info address .ico{width:1.6rem;height:1.6rem;color:var(--marca-legivel)}
+.chegar_metro{display:inline-flex;align-items:center;gap:.5em;color:var(--texto-2)}
+/* polaroide da fachada ao lado do endereço (a mesma família da polaroide do topo) */
+.chegar_onde{display:grid;grid-template-columns:clamp(7.5rem,36%,10.5rem) minmax(0,1fr);gap:clamp(1.1rem,2.5vw,1.75rem);align-items:center;width:min(100%,30rem)}
+.chegar_onde-texto{display:flex;flex-direction:column;align-items:center;gap:.75rem;text-align:center}
+.sq{white-space:nowrap}
+.chegar_fachada{rotate:var(--gira,3deg);background:var(--superficie);padding:.45rem .45rem 0;box-shadow:0 18px 32px -20px rgba(42,30,22,.6),0 2px 6px rgba(42,30,22,.12)}
+.chegar_fachada .foto_quadro{aspect-ratio:4/5}
+.chegar_fachada figcaption{font:600 var(--fs-tiny)/1.2 var(--fonte-texto);text-align:center;text-wrap:balance;padding:.5rem .15rem .55rem;color:var(--texto-2);letter-spacing:.02em}
+@media (max-width:379px){.chegar_onde{grid-template-columns:1fr;justify-items:center;gap:1.1rem}.chegar_fachada{width:9.5rem}}
+.chegar_horas{width:min(100%,24rem)}
+.chegar_status{display:flex;align-items:center;justify-content:center;gap:.5em;font-weight:700;margin-bottom:.5rem}
+.chegar_status .ico{display:none}
+.chegar_horas table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.chegar_horas th,.chegar_horas td{padding:.6rem .75rem;border-bottom:1px solid var(--linha);font-size:var(--fs-small)}
+.chegar_horas th{text-align:left;font-weight:500}
+.chegar_horas td{text-align:right;font-weight:600}
+.chegar_horas tr.is-hoje{background:var(--fundo-2)}
+.chegar_horas tr.is-hoje th{font-weight:700}
+.chegar_botoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;width:min(100%,26rem)}
+.chegar_botoes .button{padding:0 .9em}
+.chegar_mapa{border-radius:var(--raio-foto);overflow:hidden;min-height:26rem;background:var(--fundo-2);box-shadow:0 18px 36px -26px rgba(42,30,22,.6)}
+.chegar_mapa iframe{display:block;width:100%;height:100%;min-height:26rem;border:0}
+
+/* ---------- rodapé ---------- */
+.rodape{background:var(--fundo-escuro);color:var(--texto-no-escuro);text-align:center}
+.rodape .container-large{padding-block:clamp(2.5rem,5vw,3.5rem) 2.75rem}
+.rodape_logo{width:clamp(7rem,12vw,9rem);margin:0 auto 1.75rem}
+.rodape_colunas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem}
+.rodape h3{font-size:var(--fs-regular);font-weight:800;letter-spacing:-.01em;margin-bottom:.6rem}
+.rodape p{color:var(--texto-2-no-escuro);line-height:1.6;font-size:var(--fs-small)}
+.rodape p + p{margin-top:.35rem}
+.rodape a{display:inline-flex;align-items:center;gap:.45em;text-decoration:none;color:var(--texto-no-escuro);font-weight:600;font-size:var(--fs-small);margin-top:.5rem;padding:.25rem 0}
+.rodape a:hover{text-decoration:underline}
+.rodape_fim{margin-top:2.25rem;padding-top:1.25rem;border-top:1px solid rgba(246,239,223,.14);font-size:var(--fs-tiny)!important}
+.rodape :focus-visible{outline-color:var(--texto-no-escuro)}
+
+/* ---------- abertura ---------- */
+.abertura{display:none}
+.abrindo{overflow:hidden}
+.abrindo .abertura{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:var(--fundo);animation:abertura-segura 0s 7s forwards}
+@keyframes abertura-segura{to{visibility:hidden;pointer-events:none}}
+.abertura{perspective:1400px}
+/* o pano da abertura é desenhado em vetor (fotos/manta-desenho.svg): nítido em qualquer tela, ao contrário da foto ampliada */
+.abertura_manta{--pano:url(../fotos/manta-desenho.svg);position:relative;width:min(84vw,46rem,104vh);aspect-ratio:3/2;perspective:1600px;transform-style:preserve-3d;transform-origin:50% 0;
+  animation:pano-chega .8s var(--curva-expo) both}
+@keyframes pano-chega{from{opacity:0;translate:0 -28px;rotate:x 16deg;scale:.94}to{opacity:1;translate:0 0;rotate:x 0deg;scale:1}}
+.abertura_meio,.abertura_aba{position:absolute;top:0;bottom:0;width:33.334%;background:var(--fio-vinho) var(--pano) 0 0/300% 100% no-repeat;
+  box-shadow:0 30px 44px -30px rgba(42,30,22,.75),0 6px 14px -8px rgba(42,30,22,.35)}
+.abertura_meio{left:33.333%;background-position:50% 0;display:grid;place-items:center;z-index:1}
+/* o selo costurado no pano: pesponto em volta e sombra de etiqueta */
+.abertura_meio::before{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,251,242,.85)}
+.abertura_meio img{position:relative;width:78%;height:auto;filter:drop-shadow(0 10px 16px rgba(42,30,22,.45));animation:selo-chega .7s var(--curva-expo) .12s both}
+@keyframes selo-chega{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
+/* luz das abas: escurecem quando ficam de lado (--sombra vem do JS) e guardam o vinco da dobra na emenda */
+.abertura_aba::after{content:"";position:absolute;inset:0;background:#1d120b;opacity:var(--sombra,0);pointer-events:none}
+.abertura_aba::before{content:"";position:absolute;top:0;bottom:0;width:10%;z-index:1;pointer-events:none}
+.abertura_aba.is-esq{left:0;background-position:0 0;transform-origin:100% 50%;transform:translateZ(-1px) rotateY(-180deg)}
+.abertura_aba.is-dir{right:0;background-position:100% 0;transform-origin:0 50%;transform:translateZ(-1px) rotateY(180deg)}
+.abertura_aba.is-esq::before{right:0;background:linear-gradient(to left,rgba(29,18,11,.28),rgba(255,251,242,.10) 35%,transparent)}
+.abertura_aba.is-dir::before{left:0;background:linear-gradient(to right,rgba(29,18,11,.28),rgba(255,251,242,.10) 35%,transparent)}
+.rm .abertura_manta,.rm .abertura_meio img{animation:none}
+
+/* ---------- celular e tablet ---------- */
+@media (max-width:1180px){
+  .cardapio_abas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .aba{min-height:3.6rem}
+}
+@media (max-width:900px){
+  .topo_barra{grid-template-columns:1fr auto}
+  .topo_nav{display:none}
+  .topo_acoes{grid-column:2}
+  .topo_menu{display:grid}
+  .zap-fixo{display:grid}
+  .rodape .container-large{padding-bottom:5.5rem}
+  .section_hero{min-height:auto}
+  .hero_grade{grid-template-columns:1fr;gap:1rem;padding-block:.25rem 2rem}
+  /* palco pela altura VISÍVEL fixa (svh não muda quando a barra do navegador some): título, botão e provas cabem na primeira tela */
+  .hero_palco{order:-1;height:clamp(8rem,100svh - 29rem,24rem);min-height:0}
+  .hero_texto{gap:clamp(.55rem,2svh - .3rem,1.2rem)}
+  .hero_palco .hero_foto{width:clamp(6.5rem,min(31%,(100svh - 29rem) * .62),11rem);bottom:3%;left:1%;padding:.4rem .4rem 0}
+  .hero_foto figcaption{padding:.45rem 0 .5rem}
+  .hero_titulo{font-size:clamp(2.3rem,10.4vw,3.6rem);max-width:12ch}
+  .hero_apoio{font-size:var(--fs-regular)}
+  .pratos_grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prato .foto_quadro{aspect-ratio:4/5}
+  .cardapio_corpo{grid-template-columns:1fr}
+  .cardapio_foto{order:-1}
+  .cardapio_foto .foto_quadro{aspect-ratio:16/10}
+  .casa_grade{grid-template-columns:1fr}
+  .casa_fotos{width:min(100%,36rem);margin-inline:auto}
+  .avaliacoes_grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chegar_grade{grid-template-columns:1fr}
+  .chegar_mapa,.chegar_mapa iframe{min-height:20rem}
+}
+@media (max-width:600px){
+  .pratos_grade{grid-template-columns:1fr}
+  .prato .foto_quadro{aspect-ratio:3/2}
+  .pratos_grade{gap:2.5rem}
+  .cardapio_lista ul{columns:1}
+  .aba{font-size:.84rem;min-height:3.6rem;padding:.6rem .35rem .9rem}
+  .avaliacoes_grade{grid-template-columns:1fr}
+  .rodape_colunas{grid-template-columns:1fr}
+  .hero_botoes .button.is-grande{min-height:3.25rem}
+  .hero_botoes .button.is-zap{width:100%}
+  .hero_botoes .button.is-secondary{display:none}
+}
+@media (max-width:360px){
+  .topo_acoes .button.is-zap .rola-txt,.topo_acoes .button.is-zap .rola{display:none}
+  .topo_acoes .button.is-zap{width:2.75rem;padding:0}
+}
+/* celular deitado e monitor baixo: o título manda na altura */
+@media (min-width:901px) and (max-height:700px){
+  .hero_titulo{font-size:clamp(2.4rem,min(5vw,9.6vh),5rem)}
+  .hero_texto{gap:.8rem}
+}
